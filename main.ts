@@ -312,7 +312,7 @@ const png = Buffer.concat([
   chunk("IEND", Buffer.alloc(0)),
 ]);
 
-const outDir = join(dirname(fileURLToPath(import.meta.url)), "output");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || join(dirname(fileURLToPath(import.meta.url)), "output");
 mkdirSync(outDir, { recursive: true });
 const outPath = join(outDir, "entry.png");
 writeFileSync(outPath, png);
